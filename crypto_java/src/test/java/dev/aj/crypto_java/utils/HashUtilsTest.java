@@ -96,6 +96,5 @@ class HashUtilsTest {
                 () -> assertNotNull(validHash),
                 () -> assertEquals(64, validHash.length())
         );
-
     }
 }
