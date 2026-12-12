@@ -1,6 +1,6 @@
 package dev.aj.crypto_java;
 
-import dev.aj.crypto_java.config.CryptoManager;
+import dev.aj.crypto_java.utils.CryptoManager;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -16,7 +16,7 @@ import java.security.SignatureException;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 
-import static dev.aj.crypto_java.config.CryptoManager.extractFileExtension;
+import static dev.aj.crypto_java.utils.CryptoManager.extractFileExtension;
 import static org.hibernate.validator.internal.util.Contracts.assertNotNull;
 
 @SpringBootApplication

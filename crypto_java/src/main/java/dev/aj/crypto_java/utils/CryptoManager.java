@@ -1,4 +1,4 @@
-package dev.aj.crypto_java.config;
+package dev.aj.crypto_java.utils;
 
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;

@@ -1,4 +1,4 @@
-package dev.aj.crypto_java.config;
+package dev.aj.crypto_java.utils;
 
 import lombok.extern.slf4j.Slf4j;
 import org.bouncycastle.cert.jcajce.JcaX509CertificateHolder;
@@ -40,7 +40,7 @@ public class CryptoKeyManagerTest {
     private CryptoManager cryptoKeyManager;
 
     @Test
-    public void testGenerateKeyPair() throws NoSuchAlgorithmException {
+    public void testX509CertificatesGeneratedSuccessfully() throws NoSuchAlgorithmException {
 
         log.info("Ensuring RSA key pair...");
 
