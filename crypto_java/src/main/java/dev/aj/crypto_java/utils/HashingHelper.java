@@ -77,6 +77,10 @@ public class HashingHelper {
         }
     }
 
+    public static BigInteger fromHex(String hex) {
+        return new BigInteger(hex, 16);
+    }
+
     @RequiredArgsConstructor
     public enum HashingAlgorithm {
         SHA1("SHA-1"),
