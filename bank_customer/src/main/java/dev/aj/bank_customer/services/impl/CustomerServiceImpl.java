@@ -98,30 +98,17 @@ public class CustomerServiceImpl implements dev.aj.bank_customer.services.Custom
     @Override
     public Short updateKycStatus(UUID customerId, String kycStatus, short version) {
 
-        return transactionTemplate.execute(_ ->
-                {
-                    Optional<Customer> retrievedCustomer = customerRepository.findByExternalId(customerId);
+        return customerRepository.findByExternalId(customerId)
+                .filter(customer -> customer.getVersion() == version)
+                .map(customer -> {
+                    KycStatus parsedKycStatus = KycStatus.valueOf(kycStatus);
+                    customer.setKycStatus(parsedKycStatus);
+                    customer.setActive(parsedKycStatus.equals(KycStatus.APPROVED));
 
-                    if (retrievedCustomer.isEmpty()) {
-                        throw new IllegalArgumentException("Customer with externalId: %s not found.".formatted(customerId));
-                    }
-
-                    if (retrievedCustomer.get().getVersion() != version) {
-                        throw new IllegalStateException("Customer with externalId: %s at version %s is stale.".formatted(customerId, version));
-                    }
-
-                    return retrievedCustomer
-                            .map(customer -> {
-                                KycStatus parsedKycStatus = KycStatus.valueOf(kycStatus);
-                                customer.setKycStatus(parsedKycStatus);
-                                customer.setActive(parsedKycStatus.equals(KycStatus.APPROVED));
-
-                                return customerRepository.saveAndFlush(customer).getVersion();
-                            })
-                            .orElseThrow(() -> new IllegalArgumentException("Customer with externalId: %s at version %s not found."
-                                    .formatted(customerId, version)));
-                }
-        );
+                    return customerRepository.saveAndFlush(customer).getVersion();
+                })
+                .orElseThrow(() -> new IllegalArgumentException("Customer with externalId: %s at version %s not found."
+                        .formatted(customerId, version)));
     }
 
     @Override

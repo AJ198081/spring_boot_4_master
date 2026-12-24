@@ -1,5 +1,7 @@
 package dev.aj.commons.types;
 
+import org.apache.commons.lang3.StringUtils;
+
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
@@ -9,18 +11,12 @@ public record Email(String email) {
     private static final Set<String> VALID_DOMAIN_NAMES = Set.of("com", "org", "edu", "in", "gov", "net", "au");
 
     private static final Predicate<String> IS_VALID_EMAIL_ADDRESS = Pattern.compile(
-                    "^[a-zA-Z]+[a-zA-Z0-9+_.]+@[a-z.]+(" +
-                            String.join("|", VALID_DOMAIN_NAMES)
-                            + ")$")
+                    "^[a-zA-Z]+[a-zA-Z0-9+_.]+@[a-z.]+(" + String.join("|", VALID_DOMAIN_NAMES) + ")$")
             .asMatchPredicate();
 
-
     public Email {
-        if (email == null) {
-            throw new IllegalArgumentException("Email cannot be null");
-        }
 
-        if (email.isBlank()) {
+        if (StringUtils.isBlank(email)) {
             throw new IllegalArgumentException("Email cannot be blank");
         }
 
