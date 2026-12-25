@@ -1,9 +1,14 @@
 package dev.aj.design_patterns.behavioural.interpreter;
 
+import lombok.extern.slf4j.Slf4j;
+
 @SuppressWarnings("unused")
+@Slf4j
 public class MainClass {
-    void testInterpreterPattern() {
-        System.out.println("----- Interpreter Pattern -----");
+    void main() {
+
+        log.info("----- Interpreter Pattern -----");
+
         Expression expression = CommandParser.parse("join social/political");
 
         ChatContext context = new ChatContext("AJ");
