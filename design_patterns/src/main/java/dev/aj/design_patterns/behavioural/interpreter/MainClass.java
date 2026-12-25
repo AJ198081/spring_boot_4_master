@@ -1,7 +1,8 @@
 package dev.aj.design_patterns.behavioural.interpreter;
 
-public class Main {
-    static void main() {
+@SuppressWarnings("unused")
+public class MainClass {
+    void testInterpreterPattern() {
         System.out.println("----- Interpreter Pattern -----");
         Expression expression = CommandParser.parse("join social/political");
 

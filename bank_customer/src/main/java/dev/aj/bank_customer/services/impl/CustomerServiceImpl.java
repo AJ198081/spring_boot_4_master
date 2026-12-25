@@ -91,7 +91,6 @@ public class CustomerServiceImpl implements dev.aj.bank_customer.services.Custom
             }
         });
 
-
         return externalId;
     }
 

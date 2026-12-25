@@ -92,9 +92,17 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
-                    <source>26</source>
-                    <target>26</target>
+                    <source>27</source>
+                    <target>27</target>
                     <compilerArgs>--enable-preview</compilerArgs>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- Keep the plain jar as the main artifact so other modules (e.g. billing_service) can depend on it -->
+                    <classifier>exec</classifier>
                 </configuration>
             </plugin>
         </plugins>

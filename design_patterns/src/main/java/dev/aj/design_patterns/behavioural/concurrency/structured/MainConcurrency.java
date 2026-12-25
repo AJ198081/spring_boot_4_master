@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -22,7 +23,7 @@ public class MainConcurrency {
                 .name("long-running-task-", 1)
                 .factory();
 
-        try (StructuredTaskScope<TaskResponse, List<TaskResponse>> main = StructuredTaskScope.open(
+        try (StructuredTaskScope<TaskResponse, List<TaskResponse>, ExecutionException> main = StructuredTaskScope.open(
 //                StructuredTaskScope.Joiner.awaitAllSuccessfulOrThrow(),
                 StructuredTaskScope.Joiner.allSuccessfulOrThrow(),
 //                StructuredTaskScope.Joiner.awaitAll(),
@@ -45,7 +46,7 @@ public class MainConcurrency {
 
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
-        } catch (StructuredTaskScope.TimeoutException e) {
+        } catch (ExecutionException e) {
             log.error("Timeout occurred");
         } finally {
             log.info("Application completed");

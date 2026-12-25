@@ -16,7 +16,6 @@ import org.springframework.data.domain.Sort;
 
 import javax.sql.DataSource;
 import java.time.ZoneId;
-import java.util.Map;
 import java.util.UUID;
 
 @Configuration
@@ -75,7 +74,7 @@ public class CustomerReader {
                 .name("customerRepositoryItemReader")
                 .repository(customerRepository)
                 .methodName("findAll")
-                .sorts(Map.of("id", Sort.Direction.ASC))
+                .sort(Sort.by(Sort.Direction.DESC, "id"))
                 .pageSize(10)
                 .build();
     }
