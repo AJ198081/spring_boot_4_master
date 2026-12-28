@@ -10,7 +10,7 @@ class Person:
     name: str
     age: int
 
-
+#  https://www.psycopg.org/psycopg3/docs/advanced/rows.html#row-factories
 with psycopg.connect(
         "dbname=mydatabase host=localhost port=7000 user=myuser password=secret",
         row_factory=class_row(Person)) as conn:
