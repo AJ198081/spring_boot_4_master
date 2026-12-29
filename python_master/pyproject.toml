@@ -3,6 +3,11 @@ name = "python-master"
 version = "0.1.0"
 requires-python = ">=3.15"
 dependencies = [
+    "jupyterlab>=4.7.0",
+    "pandas>=3.1.2",
     "psycopg[binary]>=3.3.11",
+    "scikit-learn>=1.10.0",
+    "sdv>=1.32.1",
+    "sdv-installer>=0.5.0",
     "uvicorn>=0.58.0",
 ]
