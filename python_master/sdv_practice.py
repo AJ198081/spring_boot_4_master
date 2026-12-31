@@ -6,17 +6,13 @@ from sqlalchemy import create_engine
 
 TABLE_NAME = "customers"
 
-engine = create_engine(
-    "postgresql+psycopg://myuser:secret@localhost:7000/mydatabase",
-)
+engine = create_engine("postgresql://myuser:secret@localhost:7000/mydatabase")
 
 try:
-    with engine.connect() as conn:
-        df = pd.read_sql_query(f"SELECT * FROM {TABLE_NAME}", conn)
+    with engine.connect() as db_connection:
+        df = pd.read_sql_query(f"SELECT * FROM {TABLE_NAME}", db_connection)
 except Exception as e:
     print(f"Error: {e}")
-
-df["date_of_birth"] = pd.to_datetime(df["date_of_birth"])
 
 metadata = Metadata.detect_from_dataframes(
     data={f"{TABLE_NAME}": df},
@@ -32,16 +28,16 @@ synthesizer = GaussianCopulaSynthesizer(metadata)
 
 synthesizer.fit({f"{TABLE_NAME}": df})
 
-synthetic_data = synthesizer.sample(num_rows=50000)
+synthetic_data = synthesizer.sample(num_rows=10)
 
 print(synthetic_data)
 
 try:
-    with engine.begin() as conn:
+    with engine.begin() as transactional_connection:
 
         synthetic_data[TABLE_NAME].to_sql(
             name=TABLE_NAME + "_synthetic",
-            con=conn,
+            con=transactional_connection,
             if_exists='replace',
             index=False,
         )

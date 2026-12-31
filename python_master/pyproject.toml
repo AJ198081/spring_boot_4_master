@@ -6,6 +6,7 @@ dependencies = [
     "jupyterlab>=4.7.0",
     "pandas>=2.3.3",
     "pandas-stubs~=2.3.3.260113",
+    "psycopg[binary]>=3.3.11",
     "scikit-learn>=1.10.0",
     "sdv==2.2.1",
     "sqlalchemy>=2.1.10",
