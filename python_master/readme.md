@@ -19,4 +19,5 @@ uv add sdv
 - [Gaussian Copula Synthesizer](https://docs.sdv.dev/sdv/modeling/single-table-synthesizers/gaussiancopulasynthesizer) — generate synthetic tabular data.
 - [Database API](https://docs.sdv.dev/sdv/integration/db/api) — import training data and export synthetic data.
 - [PostgreSQL integration](https://docs.sdv.dev/sdv/integration/db/integration/postgresql) — requires SDV Enterprise's AI Connectors Bundle and the optional `db-postgresql` dependency (PostgreSQL 18+).
+- [Reading Data](https://docs.sdv.dev/sdv/explore/sdv-community) — import training data from a database.
 
